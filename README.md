@@ -169,6 +169,7 @@ After configuring your first device:
 1. In LiveSync settings → wizard icon → **"Copy current settings to a Setup URI"**
 2. Set a passphrase to encrypt the URI
 3. On each new device: install LiveSync → wizard icon → **"Open Setup URI"** → paste URI + passphrase
+4. ***IMPORTANT*** for live syncing you have to enable it in Self-hosted LiveSync settings (sync tab 🔄) on all devices
 
 The vault name on each device does **not** need to match — LiveSync syncs based on the CouchDB database name, not the local folder name.
 
