@@ -1,0 +1,22 @@
+services:
+  couchdb:
+    image: couchdb:latest
+    container_name: couchdb
+    user: 5984:5984
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=your-secure-password-here
+    volumes:
+      - ./couchdb-data:/opt/couchdb/data
+      - ./couchdb-etc:/opt/couchdb/etc/local.d
+    ports:
+      - 5984:5984
+    restart: unless-stopped
+
+volumes:
+  couchdb-data:
+  couchdb-config:
+
+networks:
+  obsidian-network:
+    driver: bridge
