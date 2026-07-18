@@ -201,6 +201,54 @@ docker volume rm ...     # Same effect
 
 ---
 
+## Backup
+
+The `backup.sh` script dumps both CouchDB named volumes to timestamped tarballs in `./backups/`:
+
+- `couchdb-data-backup-<M-D-YY>.tar.gz` — vault data and documents
+- `couchdb-etc-backup-<M-D-YY>.tar.gz` — local CouchDB config
+
+It stops the running `couchdb` container for a consistent snapshot, then restarts it when finished (even on failure).
+
+### Usage
+
+```bash
+chmod +x backup.sh
+./backup.sh
+```
+
+Override defaults via environment variables:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `BACKUP_DIR` | `./backups` | Where to write the `.tar.gz` files |
+| `COMPOSE_FILE` | `docker-compose.yml` | Compose file to use |
+| `DATA_VOLUME` | `couchdb-data` | Data volume name |
+| `ETC_VOLUME` | `couchdb-etc` | Etc volume name |
+
+Example — write to `/var/backups/couchdb`:
+
+```bash
+BACKUP_DIR=/var/backups/couchdb ./backup.sh
+```
+
+### Restoring
+
+```bash
+docker compose down
+docker run --rm \
+  -v couchdb-data:/target \
+  -v "$(pwd)/backups":/backup \
+  alpine tar xzf /backup/couchdb-data-backup-7-18-26.tar.gz -C /target
+docker run --rm \
+  -v couchdb-etc:/target \
+  -v "$(pwd)/backups":/backup \
+  alpine tar xzf /backup/couchdb-etc-backup-7-18-26.tar.gz -C /target
+docker compose up -d
+```
+
+---
+
 ## Troubleshooting
 
 ### Files not appearing on Android after setup
